@@ -5,18 +5,18 @@
 #include <stdint.h>
 
 typedef struct {
+  double trim_start;
+  double trim_end;
+  double overlay_start;
+
   uint8_t options;
 
   const char *input_file;
   const char *output_file;
   const char *overlay_file;
 
-  double trim_start;
-  double trim_end;
-  double overlay_start;
-
   bool has_overlay_start;
-} CLI_OPTIONS;
+} CLI_OPTIONS;  // most memory efficient layout
 
 enum cli_flags {
   OPT_SUMMARY = 1U << 0,
@@ -29,6 +29,7 @@ enum cli_flags {
   OPT_HELP    = 1U << 7,
 };
 
+bool mp3file_exists(const char *filename);
 int validargs(int argc, char *argv[], CLI_OPTIONS *options);
 
 #endif // !CLI_H
