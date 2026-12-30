@@ -22,7 +22,17 @@
     fprintf(stdout, "  -m file2 -a start -o out  Overlay file2 at start seconds in input\n"); \
 } while(0)
 
-/* Error Messages */
+/* Valid args Error Messages
+ *
+ * used during valid args:
+ * PRINT_ERROR_OPEN_FILE
+ * PRINT_ERROR_TRIM_REQUIRES
+ * PRINT_ERROR_OVERLAY_REQUIRES
+ * PRINT_ERROR_UNKNOWN_OPTION
+ * PRINT_ERROR_MISSING_F_FLAG
+ * PRINT_ERROR_F_REQUIRES_FILENAME  - either filename is missing or invalid filename? same diff I think
+ * PRINT_ERROR_DURATION_FAILED      - probably when the duration is misformed input
+ * */
 #define PRINT_ERROR_OPEN_FILE(filename) fprintf(stderr, "Error: Failed to open file %s\n", filename)
 #define PRINT_ERROR_READ_SECTIONS() fprintf(stderr, "Error: Failed to read sections\n")
 #define PRINT_ERROR_READ_METADATA() fprintf(stderr, "Error: No ID3 metadata found or failed to parse\n")
