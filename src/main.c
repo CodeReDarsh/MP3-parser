@@ -1,4 +1,6 @@
-#include <stdlib.h>
+#include "cli.h"
+#include "debug.h"
+#include "global.h"
 
 /**
  * Run the MP3 command-line interface.
@@ -10,11 +12,17 @@
  * @param argv Argument vector with the program name in argv[0].
  * @return EXIT_SUCCESS on success or EXIT_FAILURE on an argument or operation error.
  */
-int main(int argc, char **argv)
-{
-    (void)argc;
-    (void)argv;
+int main(int argc, char *argv[]) {
+  (void)argc;
+  (void)argv;
 
-    /* TODO: Parse command-line arguments and dispatch MP3 operations. */
-    return EXIT_SUCCESS;
+  CLI_OPTIONS args = {0};
+
+  if (validargs(argc, argv, &args)) {
+    // TODO
+  } else {
+    PRINT_USAGE(argv[0]);
+    return EXIT_FAILURE;
+  }
+  return EXIT_SUCCESS;
 }
