@@ -36,3 +36,13 @@ int validargs(int argc, char *argv[], CLI_OPTIONS *args) {
   }
   return 0;
 }
+
+
+bool mp3file_exists(const char *filename) {
+  FILE *file = fopen(filename, "rb"); // check if file is readable.
+  if (file && strcmp(strrchr(filename, '.'), ".mp3")) {
+    fclose(file);
+    return true;
+  }
+  return false;
+}
