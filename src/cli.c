@@ -2,6 +2,7 @@
 #include "debug.h"
 #include "global.h"
 #include <stdbool.h>
+#include <stddef.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -23,28 +24,29 @@ int validargs(int argc, char *argv[], CLI_OPTIONS *args) {
   // I guess we're not checking for infinitely many options? haha
 
   // first pass validating -f and -h
-  if (argc < 2) {
-    debug("argc: %d", argc);
-    PRINT_ERROR_MISSING_F_FLAG();
-    return -1;
-  } else if (!strcmp(argv[1], "-f")) {
-    if (argc < 3) {
-      PRINT_ERROR_F_REQUIRES_FILENAME();
+  for (size_t i = 1; i < argc; i++) {
+    if (argc < 2) {
+      debug("argc: %d", argc);
+      PRINT_ERROR_MISSING_F_FLAG();
       return -1;
-    } else if (!strcmp(argv[2], "") || !mp3file_exists(argv[2])) {
-      PRINT_ERROR_OPEN_FILE(argv[2]);
-      return -1;
-    } else {
-      info("mp3 file exists! Saving input filename...");
-      args->input_file = argv[2];
+    } else if (i == 1 && !strcmp(argv[1], "-f")) {
+      if (argc < 3) {
+        PRINT_ERROR_F_REQUIRES_FILENAME();
+        return -1;
+      } else if (!strcmp(argv[2], "") || !mp3file_exists(argv[2])) {
+        PRINT_ERROR_OPEN_FILE(argv[2]);
+        return -1;
+      } else {
+        info("mp3 file exists! Saving input filename...");
+        args->input_file = argv[2];
+      }
+    } else if (!strcmp(argv[i], "-h")) {
+      debug("in help");
+      args->options = OPT_HELP;
+      return 0;
     }
-  } else if (!strcmp(argv[1], "-h")) {
-    debug("in help");
-    args->options |= OPT_HELP;
-    return 0;
-  } else {
-    PRINT_ERROR_UNKNOWN_OPTION(argv[1]);
   }
+
   return 0;
 }
 
