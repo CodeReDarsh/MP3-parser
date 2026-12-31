@@ -19,7 +19,6 @@
  * think PRINT_ERROR_DURATION_FAILED      - probably when the duration is misformed input
  * */
 
-
 int validargs(int argc, char *argv[], CLI_OPTIONS *args) {
   // I guess we're not checking for infinitely many options? haha
 
@@ -35,6 +34,9 @@ int validargs(int argc, char *argv[], CLI_OPTIONS *args) {
     } else if (!strcmp(argv[2], "") || !mp3file_exists(argv[2])) {
       PRINT_ERROR_OPEN_FILE(argv[2]);
       return -1;
+    } else {
+      info("mp3 file exists! Saving input filename...");
+      args->input_file = argv[2];
     }
   } else if (!strcmp(argv[1], "-h")) {
     debug("in help");
@@ -46,11 +48,9 @@ int validargs(int argc, char *argv[], CLI_OPTIONS *args) {
   return 0;
 }
 
-
 bool mp3file_exists(const char *filename) {
   FILE *file = fopen(filename, "rb"); // check if file is readable.
   if (file && !strcmp(strrchr(filename, '.'), ".mp3")) {
-    info("mp3 file exists!");
     fclose(file);
     return true;
   }
