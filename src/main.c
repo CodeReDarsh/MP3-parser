@@ -18,11 +18,13 @@ int main(int argc, char *argv[]) {
 
   CLI_OPTIONS args = {0};
 
-  if (validargs(argc, argv, &args)) {
-    // TODO
+  if (!validargs(argc, argv, &args)) {
+    if (args.options & OPT_HELP) {
+      PRINT_USAGE(argv[0]);
+    }
   } else {
-    PRINT_USAGE(argv[0]);
     return EXIT_FAILURE;
   }
+
   return EXIT_SUCCESS;
 }
